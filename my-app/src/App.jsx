@@ -119,47 +119,127 @@
 
 // export default FilteredList
 
-import { div } from "framer-motion/client";
-import React, {Component} from "react";
+// import { div } from "framer-motion/client";
+// import React, {Component} from "react";
 
-class DynamicList extends Component {
+// class DynamicList extends Component {
+//   constructor(props) {
+//     super(props);
+//     this.state = {
+//       items: ["zahra", "ali", "niloofar"],
+//       newItem: ""
+//     }
+//   };
+
+//   handleChange = (event) => {
+//     this.setState({newItem: event.target.value})
+//   }
+
+//   addItem = () => {
+//     if(this.state.newItem.trim() === "") return;
+
+//     this.setState((prevState) => (
+//       {
+//         items: [...prevState.items, prevState.newItem],
+//         newItem: ""
+//       }
+//     ))
+//   }
+
+//   render() {
+//     return(
+//       <div>
+//         <h2>Dynamic Name List</h2>
+//         <ul>
+//           {this.state.items.map((item, index) => (
+//             <li key={index}>{item}</li>
+//           ))}
+//         </ul>
+//         <input type="text" value={this.state.newItem} onChange={this.handleChange} placeholder="Add new name..." />
+//         <button onClick={this.addItem}>Add</button>
+//       </div>
+//     )
+//   }
+// }
+
+// export default DynamicList
+
+// import React, { Component} from "react";
+
+// class NameForm extends Component {
+//   constructor(props) {
+//     super(props);
+//     this.state = {value: ''};
+
+//     this.handleChange = this.handleChange.bind(this);
+//     this.handleSubmit = this.handleSubmit.bind(this);
+//   }
+
+//   handleChange(event) {
+//     this.setState({value: event.target.value});
+//   }
+
+//   handleSubmit(event) {
+//     alert("A name was submited: " + this.state.value);
+//     event.preventDefault();
+//   }
+
+//   render() {
+//     return(
+//       <form onSubmit={this.handleSubmit}>
+//         <label >
+//           Name:
+//           <input type="text" value={this.state.value} onChange={this.handleChange} />
+//         </label>
+//         <input type="submit" value="Submit" />
+//       </form>
+//     )
+//   }
+// }
+
+// export default NameForm
+
+import React, { Component} from "react";
+
+export default class App extends Component {
   constructor(props) {
-    super(props);
-    this.state = {
-      items: ["zahra", "ali", "niloofar"],
-      newItem: ""
-    }
-  };
+    super(props) 
 
-  handleChange = (event) => {
-    this.setState({newItem: event.target.value})
+    this.state = {
+      username: '',
+      textareaValue: ''
+    }
+    this.textareaHandler = this.textareaHandler.bind(this)
   }
 
-  addItem = () => {
-    if(this.state.newItem.trim() === "") return;
+  usernameHandler(event) {
+    console.log(event);
+    this.setState({
+      username: event.target.value
+  })
+    
+  }
 
-    this.setState((prevState) => (
+  textareaHandler(event) {
+    console.log(event);
+    this.setState(
       {
-        items: [...prevState.items, prevState.newItem],
-        newItem: ""
+        textareaValue: event.nativeEvent.target.value
       }
-    ))
+    )
   }
 
   render() {
     return(
       <div>
-        <h2>Dynamic Name List</h2>
-        <ul>
-          {this.state.items.map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
-        <input type="text" value={this.state.newItem} onChange={this.handleChange} placeholder="Add new name..." />
-        <button onClick={this.addItem}>Add</button>
+        <div>
+          <h3>{this.state.username}</h3>
+          <input type="text" value={this.state.username} onChange={(event)=> this.usernameHandler(event)} />
+        </div>
+        <div>
+          <textarea value={this.state.textareaValue} onChange={this.textareaHandler}></textarea>
+        </div>
       </div>
     )
   }
 }
-
-export default DynamicList
